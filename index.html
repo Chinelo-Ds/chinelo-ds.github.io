@@ -1,8 +1,377 @@
 <!DOCTYPE html>
-<html>
-<head><title>Chinelo Okeke | Data Portfolio</title></head>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chinelo Rita Okeke | Data Analyst &amp; Data Engineer</title>
+<meta name="description" content="Portfolio of Chinelo Rita Okeke, data analyst and data engineer in Dublin: revenue and pricing analytics, PySpark, Databricks, Azure, Power BI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f5f0; --paper:#ffffff; --ink:#16201c; --muted:#5b6661;
+    --line:#e3dfd6; --accent:#0f6b5c; --accent-soft:#e3f0ec; --gold:#b9852f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(247,245,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+  .logo{font-family:"Fraunces",serif;font-weight:650;font-size:20px;color:var(--ink)}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:22px;font-size:14px;font-weight:500}
+  .links a{color:var(--muted)}
+  .links a:hover{color:var(--ink);text-decoration:none}
+
+  /* hero */
+  header.hero{padding:88px 0 64px}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);letter-spacing:.04em;margin-bottom:18px}
+  h1{font-family:"Fraunces",serif;font-weight:650;font-size:clamp(38px,6vw,62px);line-height:1.08;letter-spacing:-.02em;max-width:820px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{margin-top:22px;font-size:18px;color:var(--muted);max-width:680px}
+  .cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1.5px solid var(--ink);color:var(--ink)}
+  .btn:hover{text-decoration:none;background:var(--ink);color:var(--bg)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#0b5549;border-color:#0b5549}
+  .meta{margin-top:26px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .stat{background:var(--paper);padding:24px 22px}
+  .stat b{display:block;font-family:"Fraunces",serif;font-size:36px;font-weight:650;color:var(--accent);line-height:1.1}
+  .stat span{font-size:14px;color:var(--muted)}
+
+  /* sections */
+  section{padding:76px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
+  .sec-head .num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--gold)}
+  h2{font-family:"Fraunces",serif;font-weight:650;font-size:32px;letter-spacing:-.01em}
+  .about p{max-width:760px;color:#2c3833;font-size:17px;margin-bottom:14px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .skill{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .skill h3{font-size:15px;font-weight:700;margin-bottom:12px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--accent-soft);color:#0b4f44;padding:4px 9px;border-radius:6px}
+  .tag.learn{background:#f6ecd9;color:#7a5617}
+
+  /* projects */
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(22,32,28,.08)}
+  .card.featured{grid-column:1 / -1;background:var(--ink);color:#eef3f1;border-color:var(--ink)}
+  .card.featured p,.card.featured li{color:#c3cfca}
+  .card.featured .tag{background:rgba(255,255,255,.1);color:#cfe9e2}
+  .card.featured .plink{color:#7fd4c1}
+  .badge{align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:5px;background:var(--gold);color:#fff;margin-bottom:14px}
+  .card h3{font-size:20px;font-weight:700;margin-bottom:8px;line-height:1.3}
+  .card p{color:var(--muted);font-size:15px;margin-bottom:12px}
+  .card ul{padding-left:18px;margin-bottom:16px}
+  .card li{color:var(--muted);font-size:15px;margin-bottom:6px}
+  .card .tags{margin-top:auto;padding-top:6px}
+  .plinks{display:flex;gap:18px;margin-top:16px;font-weight:600;font-size:14px}
+  .result{display:inline-block;font-weight:700;color:var(--accent)}
+
+  /* experience */
+  .job{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+  .job:last-child{border-bottom:1px solid var(--line)}
+  .job .when{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+  .job h3{font-size:18px;font-weight:700}
+  .job .org{color:var(--accent);font-weight:600;font-size:15px;margin-bottom:10px}
+  .job ul{padding-left:18px}
+  .job li{color:#36423d;font-size:15px;margin-bottom:6px}
+  .job li strong{color:var(--ink)}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+  .box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .box h3{font-size:17px;font-weight:700}
+  .box .org{color:var(--accent);font-weight:600;font-size:14px;margin-bottom:10px}
+  .box p{color:var(--muted);font-size:15px;margin-bottom:10px}
+  .box + .box{margin-top:16px}
+  .certs li{list-style:none;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .certs li:last-child{border-bottom:none}
+  .certs small{display:block;color:var(--muted);font-size:13px}
+
+  /* contact */
+  .contact{margin:80px 0 0;background:var(--accent);color:#fff;border-radius:20px;padding:52px 44px;text-align:center}
+  .contact h2{color:#fff;font-size:36px;margin-bottom:12px}
+  .contact p{color:#d4ece6;max-width:560px;margin:0 auto 26px}
+  .contact .btn{border-color:#fff;color:#fff}
+  .contact .btn:hover{background:#fff;color:var(--accent)}
+  .contact .cta{justify-content:center}
+  footer{padding:36px 0 44px;text-align:center;color:var(--muted);font-size:13px}
+
+  @media (max-width:820px){
+    .links{display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .projects,.edu{grid-template-columns:1fr}
+    .job{grid-template-columns:1fr;gap:8px}
+    .contact{padding:40px 24px}
+  }
+</style>
+</head>
 <body>
-  <h1>Hi, I'm Chinelo 👋</h1>
-  <p>Data Analyst & Data Engineer. Portfolio coming soon.</p>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Chinelo<span>.</span></a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <p class="eyebrow">DATA ANALYST · DATA ENGINEER · DUBLIN</p>
+    <h1>I turn messy data into <em>pipelines, models and pricing decisions</em> that move revenue.</h1>
+    <p class="lede">Hi, I'm Chinelo Rita Okeke. I have an MSc in Data Analytics and 3+ years in revenue and pricing analytics for short-term rental portfolios across the UK, Ireland, Europe, Asia and North America. These days I build batch ETL pipelines with PySpark, Databricks and Azure.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View my projects →</a>
+      <!-- TODO: upload your CV PDF to this repo as cv.pdf, and this button will work -->
+      <a class="btn" href="cv.pdf" target="_blank">Download CV</a>
+      <a class="btn" href="https://github.com/chinelorita" target="_blank">GitHub</a>
+    </div>
+    <div class="meta">
+      <span>📍 Dublin, Ireland</span>
+      <span>✅ Authorised to work full-time in Ireland, no sponsorship required</span>
+    </div>
+  </header>
+
+  <!-- ============ IMPACT STATS ============ -->
+  <div class="stats">
+    <div class="stat"><b>75%</b><span>less reporting effort through automated dashboards</span></div>
+    <div class="stat"><b>+15%</b><span>revenue uplift on underpriced properties</span></div>
+    <div class="stat"><b>+20%</b><span>revenue per unit from an automated projection model</span></div>
+    <div class="stat"><b>500+</b><span>properties analysed across multiple continents</span></div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="about">
+    <div class="sec-head"><span class="num">01</span><h2>About me</h2></div>
+    <p>I started out in public health technology, where biostatistics taught me to respect a messy dataset. I then spent three years as a pricing and revenue analyst. I built automated revenue projection models and reporting in Google Sheets (Apps Script), BigQuery and Looker Studio, and defined the data requirements for a Django integration with the Booking.com API.</p>
+    <p>Now, after my MSc at the National College of Ireland, I'm focused on data engineering: batch pipelines in PySpark and Hadoop, incremental ingestion with Databricks Auto Loader and Delta Lake, and curated data in PostgreSQL feeding Power BI. I care about data quality, root-cause analysis and turning stakeholder questions into clear recommendations.</p>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <!-- To link a project: replace href="#" with the project's GitHub repo URL, e.g. https://github.com/chinelorita/aml-lakehouse -->
+  <section id="projects">
+    <div class="sec-head"><span class="num">02</span><h2>Selected projects</h2></div>
+    <div class="projects">
+
+      <article class="card featured">
+        <span class="badge">In progress</span>
+        <h3>AML Transaction Monitoring Lakehouse</h3>
+        <p>An end-to-end fintech data platform on Azure Databricks that ingests the IBM anti-money-laundering transactions dataset and enriches it with live exchange rates from the Frankfurter FX API.</p>
+        <ul>
+          <li>Medallion (Bronze → Silver → Gold) ETL with PySpark and Delta Lake</li>
+          <li>Multi-currency normalisation using FX API data</li>
+          <li>Machine-learning model to flag suspicious transactions</li>
+          <li>Interactive Streamlit dashboard for investigators</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Azure Databricks</span><span class="tag">PySpark</span><span class="tag">Delta Lake</span><span class="tag">REST API</span><span class="tag">Scikit-learn</span><span class="tag">Streamlit</span>
+        </div>
+        <div class="plinks"><a class="plink" href="#" target="_blank">GitHub repo →</a><!-- <a class="plink" href="#" target="_blank">Live dashboard →</a> --></div>
+      </article>
+
+      <article class="card">
+        <h3>Multi-Source Cold-Chain Data Platform</h3>
+        <p>End-to-end batch pipeline for logistics, IoT temperature and food-price data, from ingestion and cleaning through aggregation and analytical joins.</p>
+        <ul>
+          <li>Engineered monthly disruption-risk and market-volatility features with Hadoop MapReduce and Spark</li>
+          <li>Loaded curated outputs into PostgreSQL for Power BI; debugged and documented schema, storage-path and connectivity issues</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Azure Blob</span><span class="tag">PySpark</span><span class="tag">Hadoop</span><span class="tag">PostgreSQL</span><span class="tag">Power BI</span>
+        </div>
+        <div class="plinks"><a href="#" target="_blank">GitHub repo →</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Databricks Incremental Ingestion Pipeline</h3>
+        <p>Incremental ingestion of NYC Taxi Parquet files with schema tracking, checkpointing and a Delta Bronze table.</p>
+        <ul>
+          <li>Configured Auto Loader for incremental, schema-aware loads</li>
+          <li>Diagnosed a failed-read issue caused by checkpoint files sitting in the raw-data path, and documented the corrected directory design</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Databricks</span><span class="tag">Auto Loader</span><span class="tag">Delta Lake</span><span class="tag">Parquet</span>
+        </div>
+        <div class="plinks"><a href="#" target="_blank">GitHub repo →</a></div>
+      </article>
+
+      <article class="card">
+        <h3>European E-Waste Longitudinal Analysis (2012–2023)</h3>
+        <p>Automated multi-source ingestion, cleaning and transformation into analysis-ready datasets, with cross-country benchmarking dashboards on recycling and sustainability KPIs.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Power BI</span>
+        </div>
+        <div class="plinks"><a href="#" target="_blank">GitHub repo →</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Pharmaceutical Treatment Satisfaction Modelling</h3>
+        <p>Analysed <span class="result">640,000+</span> patient reviews using TF-IDF, sentiment analysis and topic modelling, and built interpretable models to find what drives treatment satisfaction.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Scikit-learn</span>
+        </div>
+        <div class="plinks"><a href="#" target="_blank">GitHub repo →</a></div>
+      </article>
+
+      <article class="card">
+        <h3>House Price Prediction Pipeline</h3>
+        <p>A reproducible preprocessing workflow producing 235 engineered features, with an XGBoost model reaching <span class="result">R² = 0.906</span>.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span>
+        </div>
+        <div class="plinks"><a href="#" target="_blank">GitHub repo →</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience">
+    <div class="sec-head"><span class="num">03</span><h2>Experience</h2></div>
+
+    <div class="job">
+      <div class="when">Nov 2023 – Sep 2025<br>Remote contract</div>
+      <div>
+        <h3>Revenue Analyst</h3>
+        <div class="org">Revtech Property</div>
+        <ul>
+          <li>Defined the requirements and data fields for a <strong>Django integration with the Booking.com API</strong>, then used the synced data as the main feed for pricing and reporting, replacing manual rate checks.</li>
+          <li>Built a <strong>BigQuery reporting layer</strong> combining API bookings, platform exports and market data, with checks for missing dates, duplicate reservations and EUR/GBP/USD mismatches.</li>
+          <li>Automated recurring reports and a revenue dashboard, <strong>cutting reporting effort by 75%</strong>.</li>
+          <li>Root-cause analysis on pricing issues supported a <strong>25% improvement in sales margins</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">May 2023 – Aug 2025<br>Remote contract</div>
+      <div>
+        <h3>Pricing Analyst</h3>
+        <div class="org">Hopper</div>
+        <ul>
+          <li>Cleaned and validated <strong>multi-million-row datasets</strong> in SQL and Python, with trend checks to catch anomalies before they reached reports.</li>
+          <li>Improved <strong>pricing accuracy by 10%</strong> in three months through competitor monitoring and forecasting.</li>
+          <li>Turned predictive analysis into pricing recommendations that <strong>raised revenue 15%</strong> on underpriced properties.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Nov 2022 – Sep 2023<br>Remote</div>
+      <div>
+        <h3>Pricing &amp; Revenue Analyst</h3>
+        <div class="org">Staykeepers UK</div>
+        <ul>
+          <li>Owned pricing and revenue analytics for <strong>500+ short-term rental properties</strong> internationally.</li>
+          <li>Designed an automated revenue projection model (Apps Script, IMPORTRANGE) segmented by unit type and location, helping lift <strong>revenue per unit by 20%</strong>.</li>
+          <li>Fed Looker Studio self-serve dashboards (occupancy, ADR, RevPAR vs forecast) from Google Sheets and BigQuery.</li>
+          <li>Ran pricing A/B tests with Product, IT and Marketing that <strong>raised conversion by 10%</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">2019 – 2020<br>Nigeria</div>
+      <div>
+        <h3>Safety Analyst Intern</h3>
+        <div class="org">Federal Airports Authority of Nigeria</div>
+        <ul>
+          <li>Analysed safety reports to identify emerging risk patterns and presented findings to airport management.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="sec-head"><span class="num">04</span><h2>Skills &amp; tools</h2></div>
+    <div class="skills">
+      <div class="skill"><h3>Languages</h3><div class="tags">
+        <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">PySpark</span><span class="tag">R</span><span class="tag">Apps Script</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span>
+      </div></div>
+      <div class="skill"><h3>Data engineering</h3><div class="tags">
+        <span class="tag">ETL / ELT</span><span class="tag">Batch pipelines</span><span class="tag">API ingestion</span><span class="tag">Data modelling</span><span class="tag">Data quality</span><span class="tag">Schema design</span>
+      </div></div>
+      <div class="skill"><h3>Big data &amp; cloud</h3><div class="tags">
+        <span class="tag">Apache Spark</span><span class="tag">Databricks</span><span class="tag">Delta Lake</span><span class="tag">Hadoop / HDFS</span><span class="tag">Azure Blob</span><span class="tag">BigQuery</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span>
+      </div></div>
+      <div class="skill"><h3>BI &amp; reporting</h3><div class="tags">
+        <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Looker Studio</span><span class="tag">KPI design</span>
+      </div></div>
+      <div class="skill"><h3>Analytics</h3><div class="tags">
+        <span class="tag">Forecasting</span><span class="tag">Pricing optimisation</span><span class="tag">A/B testing</span><span class="tag">Time series</span><span class="tag">Root-cause analysis</span>
+      </div></div>
+      <div class="skill"><h3>Currently learning</h3><div class="tags">
+        <span class="tag learn">Microsoft Fabric</span><span class="tag learn">Airflow</span><span class="tag learn">dbt</span><span class="tag learn">Docker</span>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education">
+    <div class="sec-head"><span class="num">05</span><h2>Education &amp; certifications</h2></div>
+    <div class="edu">
+      <div>
+        <div class="box">
+          <h3>MSc Data Analytics</h3>
+          <div class="org">National College of Ireland, Dublin · 2025 – 2026</div>
+          <p><strong>Thesis:</strong> Optimising Feature Selection and Sub-network Architecture in Higher-Order Neural Additive Models for Pricing.</p>
+          <p>Modules: Data Mining &amp; Machine Learning, Deep Learning, Data Intensive Scalable Systems, Business Intelligence, Data Governance, Statistics &amp; Optimisation.</p>
+        </div>
+        <div class="box">
+          <h3>BTech (Hons) Public Health Technology</h3>
+          <div class="org">Federal University of Technology Owerri · 2014 – 2018</div>
+          <p>Second Class Upper Honours; biostatistics and statistics coursework.</p>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Certifications</h3>
+        <ul class="certs">
+          <li>Microsoft Fabric Data Engineer Associate (DP-700)<small>In progress · exam January 2027</small></li>
+          <li>Python Intermediate Training<small>DataCamp · 2025</small></li>
+          <li>Business Analysis &amp; Project Management Bootcamp<small>Digital Tech Business School London · 2025</small></li>
+          <li>Foundations in Data Science<small>APTECH Computer Education · 2022</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <div class="contact" id="contact">
+    <h2>Let's work together</h2>
+    <p>I'm open to Data Analyst and Data Engineer roles in Dublin and across Ireland. I'd love to hear from you.</p>
+    <div class="cta">
+      <a class="btn" href="mailto:chinelorita2015@gmail.com">✉ chinelorita2015@gmail.com</a>
+      <!-- TODO: replace with your LinkedIn profile URL -->
+      <a class="btn" href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank">LinkedIn</a>
+      <a class="btn" href="https://github.com/chinelorita" target="_blank">GitHub</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>© <span id="yr">2026</span> Chinelo Rita Okeke · Built with HTML &amp; CSS, hosted on GitHub Pages</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>
